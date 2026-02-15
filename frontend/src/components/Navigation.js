@@ -1,16 +1,15 @@
 import React, { Component } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
-class Navigation extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      activeTab: '/'
-    };
-  }
+// Wrapper component to use hooks
+function NavigationWithHooks(props) {
+  const location = useLocation();
+  return <Navigation {...props} location={location} />;
+}
 
-  static getDerivedStateFromProps(props, state) {
-    const location = useLocation();
+class Navigation extends Component {
+  static getDerivedStateFromProps(props) {
+    const { location } = props;
     return {
       activeTab: location.pathname
     };
@@ -57,4 +56,4 @@ class Navigation extends Component {
   }
 }
 
-export default Navigation;
+export default NavigationWithHooks;

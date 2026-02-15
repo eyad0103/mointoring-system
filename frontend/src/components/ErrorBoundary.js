@@ -31,8 +31,12 @@ class ErrorBoundary extends Component {
           <details style={{ whiteSpace: 'pre-wrap' }}>
             <summary>Error Details</summary>
             <p><strong>Error:</strong> {this.state.error && this.state.error.toString()}</p>
-            <p><strong>Stack:</strong></p>
-            <pre>{this.state.errorInfo.componentStack}</pre>
+            {this.state.errorInfo && (
+              <>
+                <p><strong>Stack:</strong></p>
+                <pre>{this.state.errorInfo.componentStack}</pre>
+              </>
+            )}
           </details>
           <button 
             onClick={() => window.location.reload()}
